@@ -53,6 +53,8 @@ Data-heavy modules keep separate files under
 | `Inventory.QuickItemTransfer` | QuickItemTransfer | implemented in src |
 | `Inventory.ItemValueTooltip` | PriceCheck | implemented in src |
 | `Equipment.PowerArmorFuel` | PwaFuel | implemented in src |
+| `Character.PermanentBeastTongue` | BeastTongue | implemented in src |
+| `Economy.TraderTuning` | SkillTweaks (currently also carries panel right-click actions; split pending) | implemented in src |
 
 The remaining legacy modules under `modules/QoL/` still use the transitional merged
 `Trudograd.QoL.dll` build until they are migrated in later batches.

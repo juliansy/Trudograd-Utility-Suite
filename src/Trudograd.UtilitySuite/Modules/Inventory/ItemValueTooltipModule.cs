@@ -4,7 +4,7 @@ using System.Reflection;
 using BepInEx.Configuration;
 using HarmonyLib;
 
-namespace Trudograd.UtilitySuite.Modules.Inventory
+namespace Trudograd.UtilitySuite.Modules.InventorySystem
 {
     /// <summary>Adds a value line (and optional unit price) to item tooltips.</summary>
     public sealed class ItemValueTooltipModule : SuiteModule

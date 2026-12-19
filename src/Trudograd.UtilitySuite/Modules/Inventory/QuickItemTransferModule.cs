@@ -6,7 +6,7 @@ using HarmonyLib;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace Trudograd.UtilitySuite.Modules.Inventory
+namespace Trudograd.UtilitySuite.Modules.InventorySystem
 {
     /// <summary>Configurable modified-click shortcuts for moving items between inventories.</summary>
     public sealed class QuickItemTransferModule : SuiteModule

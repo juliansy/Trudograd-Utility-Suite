@@ -3,8 +3,10 @@ using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using Trudograd.UtilitySuite.Modules.Interface;
-using Trudograd.UtilitySuite.Modules.Inventory;
+using Trudograd.UtilitySuite.Modules.InventorySystem;
 using Trudograd.UtilitySuite.Modules.Equipment;
+using Trudograd.UtilitySuite.Modules.CharacterProgression;
+using Trudograd.UtilitySuite.Modules.Economy;
 using UnityEngine;
 
 namespace Trudograd.UtilitySuite
@@ -49,6 +51,12 @@ namespace Trudograd.UtilitySuite
 
             // Equipment
             modules.Add(new PowerArmorFuelModule());
+
+            // Character
+            modules.Add(new BeastTongueTraitModule());
+
+            // Economy
+            modules.Add(new TraderTuningModule());
         }
 
         private void Update()
