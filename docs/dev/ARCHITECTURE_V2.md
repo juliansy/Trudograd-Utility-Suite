@@ -64,3 +64,25 @@ Build:
 ```powershell
 pwsh .\scripts\build-suite.ps1 -GamePath "D:\Game\ATOM RPG Trudograd"
 ```
+
+## Local load verification (2026-12-20)
+
+Installed `dist/Trudograd.UtilitySuite.dll` (0.2.0) into the game plugins folder with
+the old transitional `Trudograd.QoL.dll` removed. Startup log reported:
+
+```text
+[Info   :   BepInEx] Loading [Trudograd Utility Suite 0.2.0]
+[TUS] [Interface.CurrencyDisplay] enabled
+[TUS] [Interface.SkillStepAdjustment] enabled
+[TUS] [Interface.ConsoleShortcut] enabled
+[TUS] [Interface.HighlightEnhancements] enabled
+[TUS] [Inventory.QuickItemTransfer] enabled
+[TUS] [Inventory.ItemValueTooltip] enabled
+[TUS] [Equipment.PowerArmorFuel] enabled
+[TUS] [Character.PermanentBeastTongue] enabled
+[TUS] [Economy.TraderTuning] enabled
+[TUS] 启动摘要: 成功 9，禁用 0，失败 0
+```
+
+Note: BepInEx requires a numeric plugin version; `0.2.0-dev` is rejected as invalid, so
+the BepInPlugin version is currently `0.2.0`.

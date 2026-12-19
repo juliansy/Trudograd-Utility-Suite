@@ -15,7 +15,7 @@ namespace Trudograd.UtilitySuite
     public class SuitePlugin : BaseUnityPlugin
     {
         public const string PluginGuid = "com.julian.trudogradutilitysuite";
-        public const string Version = "0.2.0-dev";
+        public const string Version = "0.2.0";
 
         internal static SuitePlugin Instance;
         internal static ManualLogSource Log;
