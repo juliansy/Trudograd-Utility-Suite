@@ -44,6 +44,7 @@ namespace Trudograd.UtilitySuite
             modules.Add(new SkillStepAdjustmentModule());
             modules.Add(new ConsoleShortcutModule());
             modules.Add(new HighlightEnhancementsModule());
+            modules.Add(new DialogueCheckDisplayModule());
 
             // Inventory
             modules.Add(new QuickItemTransferModule());

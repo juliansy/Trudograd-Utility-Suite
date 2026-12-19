@@ -55,6 +55,7 @@ Data-heavy modules keep separate files under
 | `Equipment.PowerArmorFuel` | PwaFuel | implemented in src |
 | `Character.PermanentBeastTongue` | BeastTongue | implemented in src |
 | `Economy.TraderTuning` | SkillTweaks (currently also carries panel right-click actions; split pending) | implemented in src |
+| `Interface.DialogueCheckDisplay` | NuclearEdition dialog formatter (MIT, Albeoris) | implemented in src |
 
 The remaining legacy modules under `modules/QoL/` still use the transitional merged
 `Trudograd.QoL.dll` build until they are migrated in later batches.
@@ -86,3 +87,17 @@ the old transitional `Trudograd.QoL.dll` removed. Startup log reported:
 
 Note: BepInEx requires a numeric plugin version; `0.2.0-dev` is rejected as invalid, so
 the BepInPlugin version is currently `0.2.0`.
+
+After adding `Interface.DialogueCheckDisplay`, a second local run with the external
+`Trudograd.NuclearEdition.dll` temporarily removed reported 10 modules enabled and
+0 failed:
+
+```text
+[Interface.DialogueCheckDisplay] loaded (mode=4, stat inaccuracy=1, action tags=True)
+[TUS] 启动摘要: 成功 10，禁用 0，失败 0
+```
+
+Config file `BepInEx/config/TrudogradUtilitySuite.cfg` was generated and contains the
+`ActionTagColorRules` value intact. The external NuclearEdition DLL was restored
+after the test; avoid running both dialog modules together until the remaining
+NuclearEdition features are ported and the external plugin is retired.
