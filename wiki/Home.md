@@ -5,6 +5,13 @@ Welcome to the Trudograd Utility Suite documentation.
 ## Pages
 
 - [Installation](Installation.md)
+- [Interface Features](Features-Interface.md)
+- [Inventory Features](Features-Inventory.md)
+- [Economy Features](Features-Economy.md)
+- [Equipment Features](Features-Equipment.md)
+- [Character Features](Features-Character.md)
+- [Cheats](Features-Cheats.md)
+- [Minigames](Features-Minigames.md)
 - [Modules](Modules.md)
 - [Configuration](Configuration.md)
 - [Compatibility](Compatibility.md)

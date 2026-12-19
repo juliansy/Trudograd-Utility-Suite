@@ -2,69 +2,56 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-A modular quality-of-life and optional enhancement suite for *ATOM RPG: Trudograd*.
-The repository groups previously scattered small plugins by function, gives them one
-set of documents and a single release process, and (in later versions) merges the
-lightweight QoL features into one main plugin.
+A single-entry quality-of-life and optional enhancement suite for *ATOM RPG: Trudograd*.
+Requires BepInEx 5.4.x x64 (Mono).
 
-> Status: `0.1.0` initial build — locally built and verified; final Git tag/release is set at push time.
->
-> The QoL group is now compiled into one `Trudograd.QoL.dll` containing 9 feature plugins.
-> Each feature keeps its original GUID and config file name, so existing configs continue
-> to work. Attachments, Perks, Cheats and Minigames are packaged as separate submodule DLLs.
+## Features (details in the Wiki)
 
-## Module groups
+### Interface
+- **Highlight Enhancements** — Alt toggle highlight, expanded search radius, scanner toggle notification, living-character name labels. → [Details](wiki/Features-Interface.md#highlight-enhancements)
+- **Dialogue Check Display** — show current/required skill or attribute values, chance coloring, and action-tag colors. → [Details](wiki/Features-Interface.md#dialogue-check-display)
+- **Currency Display** — remove the trailing full stop from ruble prices. → [Details](wiki/Features-Interface.md#currency-display)
+- **Skill Step Adjustment** — Shift-click +/- adjusts by a configurable step. → [Details](wiki/Features-Interface.md#skill-step-adjustment)
+- **Console Shortcut** — configurable hotkey for the developer console, optional password skip. → [Details](wiki/Features-Interface.md#console-shortcut)
 
-| Group | Directory | Modules | Notes |
-|---|---|---|---|
-| QoL | `modules/QoL/` | QuickItemTransfer, SkillStep, PriceCheck, NoRublePeriod, QuickConsole, ScoutsEye, SkillTweaks, PwaFuel, BeastTongue | Interface and convenience features; planned core of the merged plugin |
-| Attachments | `modules/Attachments/` | AttachmentPlus, AttachmentFit | Attachment submodule: custom attachments/recipes plus fit-rule bypass |
-| Perks | `modules/Perks/` | CraftingPerks (Perk Growth Tweaks) | Large progression rework; kept as its own submodule |
-| Cheats | `modules/Cheats/` | ItemDuplicator, StatusTimer | Cheat group; install selectively |
-| Minigames | `modules/Minigames/` | HighStakesBet, BlackjackTweaks, ABSGCheats | Minigame tweaks; optional, disabled by default |
+### Inventory
+- **Quick Item Transfer** — primary/secondary modifiers move configurable counts; stack modifier moves all. → [Details](wiki/Features-Inventory.md#quick-item-transfer)
+- **Item Value Tooltip** — adds a value line and stack unit price to item tooltips. → [Details](wiki/Features-Inventory.md#item-value-tooltip)
 
-## External comprehensive mods
+### Economy
+- **Trader Tuning** — stronger Barter 200/250 effects, right-click liquidation on trader/container panels, right-click blank-area close. → [Details](wiki/Features-Economy.md#trader-tuning)
 
-`NeutronT` and `NuclearEdition` are **not** bundled as another miscellaneous group in
-this suite. They are large standalone mods with their own patch sets and configs.
-The suite treats them as optional external companions and documents safe coexistence
-settings in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Features that genuinely
-belong to the general QoL categories can be extracted into the suite in later versions.
+### Equipment & Character
+- **Power Armor Fuel** — automatically refuels power armor from configured inventory fuel. → [Details](wiki/Features-Equipment.md#power-armor-fuel)
+- **Permanent Beast Tongue** — makes the Beast Tongue potion effect permanent/trait-based. → [Details](wiki/Features-Character.md#permanent-beast-tongue)
 
-## Documentation
+### Optional submodules (separate DLLs)
+- **Attachment Rules / Custom Attachments** → [Details](wiki/Features-Equipment.md#attachment-rules--custom-attachments)
+- **Progression Tuning** (formerly CraftingPerks / Perk Growth Tweaks) → [Details](wiki/Features-Character.md#progression-tuning)
+- **Cheats**: Item Duplication, Status Duration Control → [Details](wiki/Features-Cheats.md)
+- **Minigames**: card bets, blackjack, sea battle → [Details](wiki/Features-Minigames.md)
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Building](docs/BUILDING.md)
-- [Compatibility](docs/COMPATIBILITY.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Nexus Mods BBCode (English)](docs/NEXUS_BBCode.md) / [简体中文](docs/NEXUS_BBCode.zh-CN.md)
-- [Wiki](wiki/Home.md)
+## Installation & usage
 
-## Installation (current stage)
+1. Install BepInEx 5.4.x x64 and run the game once.
+2. Copy `Trudograd.UtilitySuite.dll` and any desired submodule DLLs into `BepInEx\plugins`.
+3. Start the game. The main config is `BepInEx\config\TrudogradUtilitySuite.cfg`.
+4. Every module has an `Enabled` switch; a failing or disabled module does not affect others.
 
-Copy the contents of the release `BepInEx/plugins` folder into the game directory:
+See the [Wiki](wiki/Home.md) for hotkeys, config options and troubleshooting.
 
-```text
-BepInEx\plugins\Trudograd.QoL.dll
-BepInEx\plugins\<submodule>.dll
-BepInEx\config\<module config>.cfg
-```
+## Credits and fixes
 
-See [Wiki/Installation](wiki/Installation.md) for details.
-
-## Removed legacy/duplicate items
-
-- `EagleEye` — replaced by `ScoutsEye`
-- `ItemInfoPlus` — replaced by `PriceCheck`
-- `QuickMove` — unfinished prototype; replaced by `QuickItemTransfer`
-- `UnlimitedAttachmentSlot.dll.off` — third-party original DLL, removed
-
-## Versioning
-
-- Initial version: `0.1.0` (verified locally: all QoL modules load from the merged DLL)
-- Git tag and GitHub Release are set during the push stage.
+This project references and integrates ideas from **NeutronT** (WhatIsSol) and
+**NuclearEdition** (Albeoris). The original mods contain outdated, abandoned or incomplete
+code; this project adapts, fixes and reorganizes these features for current game versions.
+NuclearEdition is MIT-licensed; NeutronT code usage follows its original ReadMe restrictions
+and author permission. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Third-party attributions and Neutron/NeutronT
-redistribution status are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT — see [LICENSE](LICENSE).
+
+## Developer docs
+
+See [docs/dev/](docs/dev/FEATURE_AUDIT.md) for architecture, building, audit and roadmap.
