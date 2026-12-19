@@ -33,7 +33,13 @@ namespace QuickConsole
 
             try
             {
-                new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
+            // 合并 DLL 时只处理本模块命名空间内的补丁类。
+            var h = new Harmony(Guid);
+            foreach (var t in typeof(Plugin).Assembly.GetTypes())
+            {
+                if (t.Namespace == typeof(Plugin).Namespace)
+                    h.CreateClassProcessor(t).Patch();
+            }
                 Log.LogInfo("Quick Console " + Version + " loaded");
             }
             catch (Exception e)

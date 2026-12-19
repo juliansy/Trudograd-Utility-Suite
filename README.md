@@ -7,10 +7,11 @@ The repository groups previously scattered small plugins by function, gives them
 set of documents and a single release process, and (in later versions) merges the
 lightweight QoL features into one main plugin.
 
-> Status: `0.1.0-dev` — local consolidation; version number and release tag are not finalized yet.
+> Status: `0.1.0` initial build — locally built and verified; final Git tag/release is set at push time.
 >
-> This first stage groups the working modules and writes the documentation. The
-> single-DLL merge, portable build scripts and release packaging are the next stage.
+> The QoL group is now compiled into one `Trudograd.QoL.dll` containing 9 feature plugins.
+> Each feature keeps its original GUID and config file name, so existing configs continue
+> to work. Attachments, Perks, Cheats and Minigames are packaged as separate submodule DLLs.
 
 ## Module groups
 
@@ -41,10 +42,11 @@ belong to the general QoL categories can be extracted into the suite in later ve
 
 ## Installation (current stage)
 
-Modules are still separate plugins at this stage:
+Copy the contents of the release `BepInEx/plugins` folder into the game directory:
 
 ```text
-BepInEx\plugins\<Module>.dll
+BepInEx\plugins\Trudograd.QoL.dll
+BepInEx\plugins\<submodule>.dll
 BepInEx\config\<module config>.cfg
 ```
 
@@ -59,8 +61,8 @@ See [Wiki/Installation](wiki/Installation.md) for details.
 
 ## Versioning
 
-- Local consolidation version: `0.1.0-dev`
-- Final version and Git tag are chosen after local confirmation.
+- Initial version: `0.1.0` (verified locally: all QoL modules load from the merged DLL)
+- Git tag and GitHub Release are set during the push stage.
 
 ## License
 

@@ -1,17 +1,17 @@
 # Roadmap
 
-## 0.1.0-dev (current)
+## 0.1.0 (current)
 
 - Create local repository and organize modules by category.
 - Remove legacy/duplicate plugins.
 - Standardize README, Nexus BBCode, wiki and architecture documents.
-- Keep existing working plugin sources intact.
+- Merge QoL modules into a single `Trudograd.QoL.dll` and verify plugin loading in game.
+- Provide staging/package script for QoL + submodules.
 
 ## 0.2.0
 
-- Merge lightweight QoL modules into a single `Trudograd.QoL` plugin.
-- Unified configuration with feature switches.
-- Parameterized, portable build scripts.
+- Unified QoL configuration with feature switches and config migration.
+- Parameterized, portable build scripts for all submodules.
 
 ## 0.3.0
 

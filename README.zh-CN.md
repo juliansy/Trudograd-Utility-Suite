@@ -4,9 +4,9 @@
 
 面向《ATOM RPG: Trudograd》的模块化体验优化与可选增强套件。目标是把原本分散的小插件按功能归类、统一文档与发布流程，并在后续版本中把轻量 QoL 功能合并为一个主插件。
 
-> 当前状态：`0.1.0-dev`（本地整理阶段，尚未定版/推送）
+> 当前状态：`0.1.0` 初版（本地已构建并验证，正式版号/推送以发布提交为准）
 >
-> 当前仓库先按模块类别整理源码；单 DLL 合并、参数化构建与正式发布包在后续提交中完成。
+> QoL 分组已合并为单个 `Trudograd.QoL.dll`（内含 9 个功能插件，保留各自原有 GUID 与配置文件名，旧配置可直接沿用）；Attachments、Perks、Cheats、Minigames 作为独立子模块 DLL 打包。
 
 ## 模块分类
 
@@ -37,10 +37,11 @@
 
 ## 安装（当前阶段）
 
-当前阶段各模块仍保持原有独立插件形态，安装方式是复制对应的 DLL 与配置：
+安装时把发布包中的 `BepInEx/plugins` 内容复制到游戏目录即可。QoL 已合并为一个 DLL；子模块仍为独立 DLL：
 
 ```text
-BepInEx\plugins\<模块名>.dll
+BepInEx\plugins\Trudograd.QoL.dll
+BepInEx\plugins\<子模块>.dll
 BepInEx\config\<模块配置>.cfg
 ```
 
@@ -55,8 +56,8 @@ BepInEx\config\<模块配置>.cfg
 
 ## 版本号
 
-- 本地整理版：`0.1.0-dev`
-- 正式定版号与 Git tag 在本地确认后确定。
+- 初版：`0.1.0`（已在本地游戏启动日志中验证所有 QoL 模块从合并 DLL 成功加载）
+- Git tag 与 GitHub Release 在推送阶段确定。
 
 ## 许可
 

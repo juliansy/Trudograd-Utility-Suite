@@ -100,7 +100,13 @@ namespace SkillTweaks
 
             try
             {
-                new Harmony(Guid).PatchAll(typeof(Patches).Assembly);
+                // 合并 DLL 时只处理本模块命名空间内的补丁类，避免跨模块重复挂载。
+                var h = new Harmony(Guid);
+                foreach (var t in typeof(Patches).Assembly.GetTypes())
+                {
+                    if (t.Namespace == typeof(Patches).Namespace)
+                        h.CreateClassProcessor(t).Patch();
+                }
                 try
                 {
                     var mi = AccessTools.Method(typeof(GoodsAndMoneyNode), "GetCashback");

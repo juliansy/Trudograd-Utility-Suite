@@ -21,7 +21,27 @@ At this stage the scripts still contain machine-specific paths such as
 `D:\Game\ATOM RPG Trudograd` and the SDK version path. Before a public release they
 should be parameterized with environment variables / script parameters.
 
-## Build one module
+## Build merged QoL plugin
+
+```powershell
+pwsh .\scripts\build-qol.ps1 -GamePath "D:\Game\ATOM RPG Trudograd"
+```
+
+This compiles all `modules/QoL/*/*.cs` into `dist/Trudograd.QoL.dll` (the script
+auto-detects the latest .NET SDK under `C:\Program Files\dotnet\sdk` if `-DotnetSdk`
+is not passed; `ATOM_GAME_PATH` env var can replace `-GamePath`).
+
+## Package release stage
+
+```powershell
+pwsh .\scripts\package.ps1 -GamePath "D:\Game\ATOM RPG Trudograd" -Zip
+```
+
+Stages `dist/Trudograd.QoL-<version>/BepInEx/plugins/` with the merged QoL DLL and
+submodule DLLs from the local install (or `.off` variants), plus README files, example
+`attachments.ini`, and optionally a ZIP.
+
+## Build one module (submodules)
 
 ```powershell
 pwsh .\modules\QoL\PriceCheck\build.ps1
@@ -33,8 +53,8 @@ pwsh .\modules\QoL\PriceCheck\build.ps1
 pwsh .\scripts\build-all.ps1
 ```
 
-The helper simply invokes each module's `build.ps1`; it assumes the game and SDK paths
-are configured in those scripts (current stage).
+The helper builds merged QoL first, then invokes each submodule's `build.ps1`; it
+assumes the game and SDK paths are configured in those scripts (current stage).
 
 ## Configuration and assets
 

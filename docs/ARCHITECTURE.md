@@ -25,18 +25,20 @@ scripts/          Build and packaging helpers
 
 ## Planned plugin architecture
 
-### Stage 1 (current)
+### Stage 1 (implemented in 0.1.0)
 
-Each module keeps its existing single-file plugin source and build script. The repo
-is the source of truth and the module list is organized by category. Build scripts are
-still development-machine oriented (see `BUILDING.md`).
+- Repo is the source of truth and modules are organized by category.
+- QoL modules are compiled together into `Trudograd.QoL.dll` from
+  `modules/QoL/*/*.cs` by `scripts/build-qol.ps1`.
+- Each QoL feature remains a `BaseUnityPlugin` with its own GUID and config file
+  (existing config files are preserved); Harmony patch classes are restricted to the
+  module's own namespace so a merged DLL does not double-apply other modules' patches.
+- Submodules remain separate DLLs built by their existing module build scripts.
 
-### Stage 2
+### Stage 2 (next)
 
-- Merge QoL modules into `Trudograd.QoL` (one BepInEx plugin, one config).
-- Split source into feature files under `src/QoL/Modules/<Feature>/`.
-- Add enable switches and preserve old config migration notes.
-- Provide shared utilities for logging, localization trimming, inventory access, etc.
+- Consolidate QoL configs into one unified config (with migration notes), add feature
+  switches, extract shared utilities, and make all module build scripts portable.
 
 ### Stage 3
 

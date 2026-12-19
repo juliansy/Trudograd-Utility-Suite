@@ -17,7 +17,12 @@ namespace NoRublePeriod
         {
             LoggerStatic = Logger;
             var h = new Harmony(Guid);
-            h.PatchAll(GetType().Assembly);
+            // 合并 DLL 时只处理本模块命名空间内的补丁类，避免把其它模块的补丁重复挂载。
+            foreach (var t in GetType().Assembly.GetTypes())
+            {
+                if (t.Namespace == typeof(Plugin).Namespace)
+                    h.CreateClassProcessor(t).Patch();
+            }
             int n = 0;
             foreach (var m in h.GetPatchedMethods())
             {
