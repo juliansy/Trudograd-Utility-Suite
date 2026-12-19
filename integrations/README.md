@@ -8,10 +8,13 @@ This directory documents optional external mods that are **not** bundled in the 
 "miscellaneous" folder inside this suite would create a second mixed bag of features
 and blur the suite's category boundaries. Therefore:
 
-1. They remain external optional plugins.
+1. While the audit is in progress, they remain external optional plugins.
 2. The suite documents safe coexistence settings.
-3. Individual features that fit a general QoL category may be extracted into the suite
-   in later versions, at which point the relevant external toggle should be disabled.
+3. Features from both projects are being audited and deduplicated for integration into
+   their proper suite categories. NuclearEdition is MIT and can be ported with notice.
+   NeutronT has no open-source license and its ReadMe restricts upload locations, so no
+   NeutronT code/assets will be redistributed here without permission; behavior is
+   reimplemented independently where possible. See `THIRD_PARTY_NOTICES.md`.
 
 ## Recommended coexistence settings
 

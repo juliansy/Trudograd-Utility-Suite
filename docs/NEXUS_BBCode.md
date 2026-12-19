@@ -1,8 +1,8 @@
-[size=5][b]Trudograd QoL Suite[/b][/size]
+[size=5][b]Trudograd Utility Suite[/b][/size]
 [i]Modular quality-of-life and optional enhancements for ATOM RPG: Trudograd.[/i]
 
 [size=4][b]Overview[/b][/size]
-Trudograd QoL Suite collects small quality-of-life mods and optional submodules in one
+Trudograd Utility Suite collects small quality-of-life mods and optional submodules in one
 place. The current release is a modular development stage: install only the modules you
 want. A single merged QoL plugin is planned for a later version.
 

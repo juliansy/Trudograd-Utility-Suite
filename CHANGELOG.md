@@ -2,7 +2,7 @@
 
 ## 0.1.0
 
-- Initial local consolidation of Trudograd QoL Suite.
+- Initial local consolidation of Trudograd Utility Suite.
 - Removed obsolete modules EagleEye, ItemInfoPlus, QuickMove and third-party UnlimitedAttachmentSlot.
 - Organized modules into QoL, Attachments, Perks, Cheats and Minigames groups.
 - Merged 9 QoL modules into one `Trudograd.QoL.dll` while preserving each module's GUID and config file.

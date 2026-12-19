@@ -1,4 +1,4 @@
-# Trudograd QoL Suite（特鲁多格勒体验优化套件）
+# Trudograd Utility Suite（特鲁多格勒实用套件）
 
 [English](README.md) | **简体中文**
 
@@ -61,4 +61,5 @@ BepInEx\config\<模块配置>.cfg
 
 ## 许可
 
-待定（正式推送前确认 LICENSE）。
+MIT，见 [LICENSE](LICENSE)。第三方署名与 Neutron/NeutronT 的再分发状态见
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

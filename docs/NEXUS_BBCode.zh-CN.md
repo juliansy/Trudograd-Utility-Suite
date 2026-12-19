@@ -1,4 +1,4 @@
-[size=5][b]Trudograd QoL Suite（特鲁多格勒体验优化套件）[/b][/size]
+[size=5][b]Trudograd Utility Suite（特鲁多格勒实用套件）[/b][/size]
 [i]面向《ATOM RPG: Trudograd》的模块化体验优化与可选增强套件。[/i]
 
 [size=4][b]概览[/b][/size]

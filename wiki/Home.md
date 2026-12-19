@@ -1,6 +1,6 @@
-# Trudograd QoL Suite Wiki
+# Trudograd Utility Suite Wiki
 
-Welcome to the Trudograd QoL Suite documentation.
+Welcome to the Trudograd Utility Suite documentation.
 
 ## Pages
 

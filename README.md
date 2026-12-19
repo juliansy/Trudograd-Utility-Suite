@@ -1,4 +1,4 @@
-# Trudograd QoL Suite
+# Trudograd Utility Suite
 
 **English** | [简体中文](README.zh-CN.md)
 
@@ -66,4 +66,5 @@ See [Wiki/Installation](wiki/Installation.md) for details.
 
 ## License
 
-TBD before public release.
+MIT — see [LICENSE](LICENSE). Third-party attributions and Neutron/NeutronT
+redistribution status are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
