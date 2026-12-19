@@ -1,0 +1,13 @@
+bin/
+obj/
+dist/
+.vs/
+.idea/
+*.user
+*.dll
+*.pdb
+*.zip
+*.bak
+*.bak_*
+*.log
+log_*.txt
