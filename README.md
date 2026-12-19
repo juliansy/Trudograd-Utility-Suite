@@ -25,7 +25,7 @@ Requires [BepInEx](https://github.com/BepInEx/BepInEx) 5.4.x x64 (Mono).
 
 ### Optional submodules (separate DLLs, included in the release package)
 - [**Attachment Rules / Custom Attachments**](https://github.com/juliansy/Trudograd-Utility-Suite/wiki/Features-Equipment#配件规则与自定义配件) — `AttachmentRules` / `CustomAttachments`.
-- [**Progression Tuning**](https://github.com/juliansy/Trudograd-Utility-Suite/wiki/Features-Character#成长调整) — formerly CraftingPerks / Perk Growth Tweaks.
+- [**Progression Tuning**](https://github.com/juliansy/Trudograd-Utility-Suite/wiki/Features-Character#成长调整) — `CraftingPerks.dll`: configurable growth formulas, AP abilities, Gunsmith, Deep Pockets, range and VIP adjustments.
 - [**Cheats**](https://github.com/juliansy/Trudograd-Utility-Suite/wiki/Features-Cheats) — Item Duplication, Status Duration Control.
 - [**Minigames**](https://github.com/juliansy/Trudograd-Utility-Suite/wiki/Features-Minigames) — Bombagan (card) bets and play enhancements, blackjack, sea battle tweaks.
 

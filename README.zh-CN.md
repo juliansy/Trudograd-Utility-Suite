@@ -26,7 +26,7 @@
 
 ### 可选子模块（独立 DLL，已随发布包一起提供）
 - [**配件规则与自定义配件**](https://github.com/juliansy/Trudograd-Utility-Suite/wiki/Features-Equipment#配件规则与自定义配件)：`AttachmentRules` / `CustomAttachments`。
-- [**成长调整**](https://github.com/juliansy/Trudograd-Utility-Suite/wiki/Features-Character#成长调整)：`ProgressionTuning`（原 CraftingPerks / Perk Growth Tweaks）。
+- [**成长调整**](https://github.com/juliansy/Trudograd-Utility-Suite/wiki/Features-Character#成长调整)：`CraftingPerks.dll`，可调成长公式、AP 能力、枪械学院、深口袋、射程、VIP 等。
 - [**作弊组**](https://github.com/juliansy/Trudograd-Utility-Suite/wiki/Features-Cheats)：`ItemDuplication`、`StatusDurationControl`。
 - [**小游戏**](https://github.com/juliansy/Trudograd-Utility-Suite/wiki/Features-Minigames)：Bombagan（爆弹牌）赌注与操作增强、21 点、海战修改。
 
