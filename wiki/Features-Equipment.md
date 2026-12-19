@@ -15,4 +15,4 @@
 ## 配件规则与自定义配件（可选子模块）
 
 - `AttachmentFit`：解除配件“只能装特定武器”的限制；同类型槽位自动替换旧配件；无效射击模式的命中修正可配置补偿/忽略/转换。独立 DLL。
-- `AttachmentPlus`：通过 `BepInEx\config\AttachmentPlus\attachments.ini` 定义自定义配件与铸补配方；示例见仓库 `modules/Attachments/AttachmentPlus/examples/attachments.ini`；F8 发放、CSV 导出等调试工具。
+- `AttachmentPlus`：通过 `BepInEx\config\AttachmentPlus\attachments.ini` 定义自定义配件与铸补配方；F8 发放、CSV 导出等调试工具。

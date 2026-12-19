@@ -1,44 +1,36 @@
-# Modules
+# 模块列表
 
-## QoL
+## 主插件内的模块（`Trudograd.UtilitySuite.dll`）
 
-- **QuickItemTransfer** — Ctrl+Left moves 1, Ctrl+Right moves 5, Shift+Left moves the
-  whole stack. Equipment/crafting slots can be configured.
-- **SkillStep** — Shift+click skill +/- changes by the configured step.
-- **PriceCheck** — adds a gold value line to item tooltips, including unit price and
-  stack totals.
-- **NoRublePeriod** — removes the trailing full stop from ruble price labels.
-- **QuickConsole** — toggles the game console with a hotkey; can skip the console password.
-- **ScoutsEye** — Alt-toggle highlight mode, larger highlight radius, toggle notifications,
-  and living-character name labels in highlight mode.
-- **SkillTweaks** — trader cash/restock modifiers, right-click close/liquidate helpers.
-- **PwaFuel** — automatic power-armor refuelling from configured fuel sources.
-- **BeastTongue** — makes the Beast Tongue potion effect permanent/trait-based.
+- **高亮与扫描辅助** — ALT 切换高亮、扩大搜索半径、扫描仪开关提示、活体角色名称标签、上锁轮廓、扫描光波/静音/过滤。
+- **镜头跟随** — 镜头跟随键可设为按住或切换。
+- **高亮交互辅助** — 高亮模式下自动开锁、自动使用汽水机硬币。
+- **对话检定与选项提示** — 选项显示技能/属性当前值与需求值、成功率着色、行动标签配色。
+- **货币文本格式** — 去掉价格末尾的“。”。
+- **技能/属性步进调整** — Shift+点击一次调整可配置步长。
+- **开发者控制台快捷键** — 自定义控制台热键并可选跳过口令。
+- **物品快捷移动** — 修饰键+点击快速移动指定数量或整叠。
+- **物品价值提示** — 物品说明追加价值行与堆叠单价。
+- **商人与交易面板调整** — 讨价还价 200/250 效果增强、右键平仓、空白右键关闭面板。
+- **动力装甲自动补油** — 从配置的背包燃料自动补充动力装甲燃料。
+- **兽语者永久特质** — 兽语者药剂效果永久化并显示为特质。
+- **爆弹牌操作增强** — 单击出牌、右键弃牌、无牌自动结束回合。
 
-## Attachments (submodule)
+## 可选子模块（独立 DLL，发布包已包含）
 
-- **AttachmentFit** — bypasses weapon-fit restrictions, replaces same-slot attachments,
-  and compensates unused firing-mode CTH penalties (configurable).
-- **AttachmentPlus** — config-driven custom attachments and crafting recipes;
-  supports spawning, CSV export, and custom stats/requirements.
+| 子模块 | DLL | 功能 |
+| --- | --- | --- |
+| 配件规则 | `AttachmentFit.dll` | 解除配件武器适配限制、同类型自动替换、无效模式命中修正补偿 |
+| 自定义配件 | `AttachmentPlus.dll` | 通过配置文件添加自定义配件与铸补配方 |
+| 成长调整 | `CraftingPerks.dll` | 成长公式、AP 能力、枪械学院、深口袋、射程、VIP 等调整 |
+| 物品复制 | `ItemDuplicator.dll` | PgUp/PgDn + 点击物品倍增、减半、克隆或删除 |
+| 状态时长 | `StatusTimer.dll` | PgUp/PgDn + 点击状态图标延长或缩短持续时间 |
+| 爆弹牌下注 | `HighStakesBet.dll` | 爆弹牌下注额重映射 |
+| 21 点 | `BlackjackTweaks.dll` | 21 点对话小游戏点数调整 |
+| 海战 | `ABSGCheats.dll` | 海战鱼雷速度、发射间隔与敌船速度调整 |
 
-## Perks (submodule)
+> 删除 `AttachmentFit.dll`、`AttachmentPlus.dll`、`CraftingPerks.dll` 等会写入存档数据的子模块前，请先备份存档。
 
-- **CraftingPerks / Perk Growth Tweaks** — configurable growth formulas, AP abilities,
-  Gunsmith/VIP/discount/range/etc. growth tweaks.
+## 外部可选插件
 
-## Cheats
-
-- **ItemDuplicator** — PgUp/PgDn + click stack multiply/halve/clone/delete.
-- **StatusTimer** — PgUp/PgDn + click status icon to extend/shorten duration.
-
-## Minigames
-
-- **HighStakesBet** — card-game bet remapping.
-- **BlackjackTweaks** — 21-point dialog minigame tweaks.
-- **ABSGCheats** — sea-battle speed tweaks.
-
-## External optional mods
-
-NeutronT and NuclearEdition are separate plugins and are not bundled here. See
-[Compatibility](Compatibility.md).
+NeutronT 是独立的第三方插件，不属于本套件；同时使用时请按 [兼容性](Compatibility.md) 页面关闭重叠功能。外部 NuclearEdition 与本套件功能重叠，请勿同时安装。

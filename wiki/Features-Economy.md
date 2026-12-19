@@ -11,4 +11,4 @@
 - `RightClickBlankAreaClosesPanel`：空白处右键关闭当前面板（组合键右键不触发）。
 - `VerboseLogging`：调试日志。
 
-> 说明：右键面板动作目前与商人调整同属一个模块，后续会拆分为 `Interface.PanelRightClickActions`。
+> 右键面板操作与商人调整同属一个配置节 `[Economy.TraderTuning]`。

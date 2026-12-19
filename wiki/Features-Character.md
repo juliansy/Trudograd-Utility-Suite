@@ -9,6 +9,6 @@
 - `CustomTraitTitle` / `CustomTraitDescription`：自定义特质名称/说明，留空跟随游戏语言。
 - `ShowFlavorLineInLog` / `CustomFlavorLine`：喝药时日志拟声词与自定义文本。
 
-## 成长调整（可选子模块）
+## 成长调整（`CraftingPerks.dll`，可选子模块）
 
-原 `CraftingPerks` / Perk Growth Tweaks，配置项涵盖成长公式、AP 消耗、枪械学院、深口袋、射程、VIP 等；独立 DLL，详细对照见仓库 `modules/Perks/CraftingPerks/docs/PerkGrowthTweaks-对照表.md`。
+配置项涵盖成长公式、AP 消耗、枪械学院、深口袋、射程、VIP 等；独立 DLL，详细配置对照见仓库 `modules/Perks/CraftingPerks/docs/PerkGrowthTweaks-对照表.md`。
