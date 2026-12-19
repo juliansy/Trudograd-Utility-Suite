@@ -49,6 +49,10 @@ Data-heavy modules keep separate files under
 | `Interface.CurrencyDisplay` | NoRublePeriod | implemented in src |
 | `Interface.SkillStepAdjustment` | SkillStep | implemented in src |
 | `Interface.ConsoleShortcut` | QuickConsole | implemented in src |
+| `Interface.HighlightEnhancements` | ScoutsEye | implemented in src |
+| `Inventory.QuickItemTransfer` | QuickItemTransfer | implemented in src |
+| `Inventory.ItemValueTooltip` | PriceCheck | implemented in src |
+| `Equipment.PowerArmorFuel` | PwaFuel | implemented in src |
 
 The remaining legacy modules under `modules/QoL/` still use the transitional merged
 `Trudograd.QoL.dll` build until they are migrated in later batches.

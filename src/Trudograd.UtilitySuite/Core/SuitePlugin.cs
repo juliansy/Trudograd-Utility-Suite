@@ -3,6 +3,8 @@ using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using Trudograd.UtilitySuite.Modules.Interface;
+using Trudograd.UtilitySuite.Modules.Inventory;
+using Trudograd.UtilitySuite.Modules.Equipment;
 using UnityEngine;
 
 namespace Trudograd.UtilitySuite
@@ -39,6 +41,14 @@ namespace Trudograd.UtilitySuite
             modules.Add(new CurrencyDisplayModule());
             modules.Add(new SkillStepAdjustmentModule());
             modules.Add(new ConsoleShortcutModule());
+            modules.Add(new HighlightEnhancementsModule());
+
+            // Inventory
+            modules.Add(new QuickItemTransferModule());
+            modules.Add(new ItemValueTooltipModule());
+
+            // Equipment
+            modules.Add(new PowerArmorFuelModule());
         }
 
         private void Update()
