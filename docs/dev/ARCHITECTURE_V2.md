@@ -1,0 +1,60 @@
+# Architecture V2 — Single Entry, Modules, Category Config
+
+Status: initial framework implemented under `src/Trudograd.UtilitySuite/`.
+
+## Core
+
+- `Core/SuitePlugin.cs` — the single BepInEx entry (`com.julian.trudogradutilitysuite`).
+  Creates the main config `BepInEx/config/TrudogradUtilitySuite.cfg` and registers modules.
+- `Core/SuiteModule.cs` — module base: `Section`, `DisplayName`, `Enabled`, `OnEnable`,
+  `OnDisable`, `OnUpdate`. Each module gets its own Harmony ID:
+  `Trudograd.UtilitySuite.<Category>.<Module>`.
+- `Core/ModuleManager.cs`:
+  - binds config per module in try/catch;
+  - initializes each enabled module in try/catch and logs a startup summary;
+  - on a module failure, logs `[TUS] [Section] 初始化失败，已隔离` and unpatches only that
+    module's Harmony ID, leaving other modules working;
+  - `OnUpdate` exceptions are caught per module and logged once;
+  - `Enabled` changes can enable/disable a module live using `SettingChanged`.
+
+## Config layout
+
+Main file: `BepInEx/config/TrudogradUtilitySuite.cfg`
+
+```ini
+[Interface.CurrencyDisplay]
+Enabled = true
+TrimTrailingPeriod = true
+
+[Interface.SkillStepAdjustment]
+Enabled = true
+ShiftClickStep = 20
+IncludeSkills = true
+IncludeStats = false
+
+[Interface.ConsoleShortcut]
+Enabled = true
+ConsoleKey = F10
+ConsoleModifier = LeftControl
+SkipPassword = true
+```
+
+Data-heavy modules keep separate files under
+`BepInEx/config/TrudogradUtilitySuite/<Category>/`.
+
+## Migrated modules (first batch)
+
+| Section | Source module | Status |
+|---|---|---|
+| `Interface.CurrencyDisplay` | NoRublePeriod | implemented in src |
+| `Interface.SkillStepAdjustment` | SkillStep | implemented in src |
+| `Interface.ConsoleShortcut` | QuickConsole | implemented in src |
+
+The remaining legacy modules under `modules/QoL/` still use the transitional merged
+`Trudograd.QoL.dll` build until they are migrated in later batches.
+
+Build:
+
+```powershell
+pwsh .\scripts\build-suite.ps1 -GamePath "D:\Game\ATOM RPG Trudograd"
+```

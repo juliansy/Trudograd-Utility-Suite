@@ -1,0 +1,54 @@
+using System.IO;
+using BepInEx;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using Trudograd.UtilitySuite.Modules.Interface;
+using UnityEngine;
+
+namespace Trudograd.UtilitySuite
+{
+    [BepInPlugin(PluginGuid, "Trudograd Utility Suite", Version)]
+    public class SuitePlugin : BaseUnityPlugin
+    {
+        public const string PluginGuid = "com.julian.trudogradutilitysuite";
+        public const string Version = "0.2.0-dev";
+
+        internal static SuitePlugin Instance;
+        internal static ManualLogSource Log;
+        private ModuleManager _modules;
+
+        private void Awake()
+        {
+            Instance = this;
+            Log = Logger;
+            Log.LogInfo("Trudograd Utility Suite " + Version + " starting");
+
+            var config = new ConfigFile(
+                Path.Combine(Paths.ConfigPath, "TrudogradUtilitySuite.cfg"),
+                true,
+                Info.Metadata);
+
+            _modules = new ModuleManager(config);
+            RegisterModules(_modules);
+            _modules.InitializeAll();
+        }
+
+        private static void RegisterModules(ModuleManager modules)
+        {
+            // Interface
+            modules.Add(new CurrencyDisplayModule());
+            modules.Add(new SkillStepAdjustmentModule());
+            modules.Add(new ConsoleShortcutModule());
+        }
+
+        private void Update()
+        {
+            _modules?.Update();
+        }
+
+        private void OnDestroy()
+        {
+            _modules?.DisposeAll();
+        }
+    }
+}
