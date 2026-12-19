@@ -8,6 +8,8 @@
 
 ### 界面
 - **高亮与扫描辅助**：ALT 切换高亮、放大搜索半径、扫描仪开关提示、活体角色名称标签。→ [功能说明](wiki/Features-Interface.md#高亮与扫描辅助)
+- **镜头跟随**：Tab/跟随键可设为按住或切换。→ [功能说明](wiki/Features-Interface.md#镜头跟随)
+- **高亮交互辅助**：自动开锁、自动使用汽水机硬币。→ [功能说明](wiki/Features-Interface.md#高亮交互辅助worldinteractionassist)
 - **对话检定与选项提示**：选项显示技能/属性当前值与需求值、按成功率着色、行动标签配色。→ [功能说明](wiki/Features-Interface.md#对话检定与选项提示)
 - **货币文本格式**：去掉价格末尾的“卢布。”。→ [功能说明](wiki/Features-Interface.md#货币文本格式)
 - **技能/属性步进调整**：按住 Shift 点击加减号一次调整可配置步长。→ [功能说明](wiki/Features-Interface.md#技能属性步进调整)
@@ -29,6 +31,7 @@
 - **成长调整**：`ProgressionTuning`（原 CraftingPerks / Perk Growth Tweaks）。→ [功能说明](wiki/Features-Character.md#成长调整)
 - **作弊组**：`ItemDuplication`、`StatusDurationControl`。→ [功能说明](wiki/Features-Cheats.md)
 - **小游戏**：纸牌下注、21 点、海战修改。→ [功能说明](wiki/Features-Minigames.md)
+- **爆弹牌操作增强**（主程序内）：单击出牌、右键弃牌、自动结束回合。→ [功能说明](wiki/Features-Minigames.md)
 
 ## 安装与使用
 

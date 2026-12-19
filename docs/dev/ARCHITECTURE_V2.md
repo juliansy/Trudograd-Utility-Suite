@@ -56,6 +56,9 @@ Data-heavy modules keep separate files under
 | `Character.PermanentBeastTongue` | BeastTongue | implemented in src |
 | `Economy.TraderTuning` | SkillTweaks (currently also carries panel right-click actions; split pending) | implemented in src |
 | `Interface.DialogueCheckDisplay` | NuclearEdition dialog formatter (MIT, Albeoris) | implemented in src |
+| `Interface.CameraFollow` | NuclearEdition camera follow toggle (MIT, Albeoris) | implemented in src |
+| `World.InteractionAssist` | NuclearEdition locked auto-open, key-in-inventory, vending coin (MIT, Albeoris) | implemented in src |
+| `Minigames.BombaganTweaks` | NuclearEdition Bombagan click/discard/auto-end (MIT, Albeoris) | implemented in src |
 
 The remaining legacy modules under `modules/QoL/` still use the transitional merged
 `Trudograd.QoL.dll` build until they are migrated in later batches.
@@ -101,3 +104,19 @@ Config file `BepInEx/config/TrudogradUtilitySuite.cfg` was generated and contain
 `ActionTagColorRules` value intact. The external NuclearEdition DLL was restored
 after the test; avoid running both dialog modules together until the remaining
 NuclearEdition features are ported and the external plugin is retired.
+
+After porting the remaining NuclearEdition patches (locked outline/lockpick,
+scanner wave/sound/filter, camera follow, vending coin, Bombagan), the external
+`Trudograd.NuclearEdition.dll`/`.pdb` were moved to
+`_mods/_qol_standalone_backup/retired.*` and removed from the game's plugins.
+Local run with the unified DLL only reported:
+
+```text
+[World.InteractionAssist] loaded (autoOpen=True, vendingCoin=True, patches=7/0)
+[Minigames.BombaganTweaks] loaded (clickOnce=True, rightDiscard=True)
+[TUS] 启动摘要: 成功 13，禁用 0，失败 0
+```
+
+User-specific scanner settings were migrated from the retired NuclearEdition config:
+`ScannerWaveBrightness = 2`, `MuteScannerSound = true`, `ToggleFollow = true`,
+`AutoOpenLockedContainersAndDoors = true`, `AutoUseVendingCoin = true`.

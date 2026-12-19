@@ -26,7 +26,7 @@ if (-not $sources) { throw "src\Trudograd.UtilitySuite 下没有 .cs 文件。" 
 $refNames = @(
     "mscorlib.dll","System.dll","System.Core.dll","AtomGame.dll",
     "UnityEngine.dll","UnityEngine.CoreModule.dll","UnityEngine.InputLegacyModule.dll",
-    "UnityEngine.PhysicsModule.dll","UnityEngine.UI.dll"
+    "UnityEngine.PhysicsModule.dll","UnityEngine.UI.dll","UnityEngine.AudioModule.dll"
 )
 $refs = @()
 foreach ($r in $refNames) { $refs += "-r:$m\$r" }

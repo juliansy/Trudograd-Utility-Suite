@@ -8,9 +8,25 @@
 - `ToggleInsteadOfHold`：ALT 改为切换高亮（默认开启）。
 - `ShowToggleNotification` / `NotificationDurationSeconds`：切换时左下角定时提示。
 - `ShowLivingCharacterNames`：高亮时为活体角色显示名称标签，不绘制轮廓。
+- `ScannerWaveBrightness`：扫描光波亮度（0 关闭，10 原版，20 更亮）。
+- `MuteScannerSound`：静音扫描仪循环嘀嘀声。
+- `DoNotHighlightEmptyContainers` / `DoNotHighlightItems`：扫描模式下的空容器与物品过滤列表。
 - `VerboseLogging`：调试日志。
 
-扫描仪与装备状态联动；高亮过滤会读取 `Trudograd.NuclearEdition.cfg` 中的扫描仪过滤项（若存在）。
+上锁的箱子/门会以紫色轮廓高亮；扫描仪与装备状态联动。本模块已并入原 NuclearEdition 的锁定轮廓、扫描权重、扫描光波亮度、静音与过滤逻辑。
+
+## 镜头跟随
+
+配置节：`[Interface.CameraFollow]`
+
+- `ToggleFollow`：`true` 时按一下跟随键切换镜头跟随，`false` 为原版按住跟随（默认 true）。
+
+## 高亮交互辅助（World.InteractionAssist）
+
+配置节：`[World.InteractionAssist]`
+
+- `AutoOpenLockedContainersAndDoors`：高亮模式下自动尝试开锁，优先使用队友钥匙/开锁技能。
+- `AutoUseVendingCoin`：高亮模式下点击汽水机自动使用背包中的核爆汽水硬币。
 
 ## 对话检定与选项提示
 

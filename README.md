@@ -9,6 +9,8 @@ Requires BepInEx 5.4.x x64 (Mono).
 
 ### Interface
 - **Highlight Enhancements** — Alt toggle highlight, expanded search radius, scanner toggle notification, living-character name labels. → [Details](wiki/Features-Interface.md#highlight-enhancements)
+- **Camera Follow** — hold or toggle camera follow key. → [Details](wiki/Features-Interface.md#镜头跟随)
+- **Highlight Interaction Assist** — auto-open locks, auto-use vending coin. → [Details](wiki/Features-Interface.md#高亮交互辅助worldinteractionassist)
 - **Dialogue Check Display** — show current/required skill or attribute values, chance coloring, and action-tag colors. → [Details](wiki/Features-Interface.md#dialogue-check-display)
 - **Currency Display** — remove the trailing full stop from ruble prices. → [Details](wiki/Features-Interface.md#currency-display)
 - **Skill Step Adjustment** — Shift-click +/- adjusts by a configurable step. → [Details](wiki/Features-Interface.md#skill-step-adjustment)
@@ -30,6 +32,7 @@ Requires BepInEx 5.4.x x64 (Mono).
 - **Progression Tuning** (formerly CraftingPerks / Perk Growth Tweaks) → [Details](wiki/Features-Character.md#progression-tuning)
 - **Cheats**: Item Duplication, Status Duration Control → [Details](wiki/Features-Cheats.md)
 - **Minigames**: card bets, blackjack, sea battle → [Details](wiki/Features-Minigames.md)
+- **Bombagan Tweaks** (in main plugin) — click-once play, right-click discard, auto round end. → [Details](wiki/Features-Minigames.md)
 
 ## Installation & usage
 

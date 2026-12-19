@@ -7,6 +7,8 @@ using Trudograd.UtilitySuite.Modules.InventorySystem;
 using Trudograd.UtilitySuite.Modules.Equipment;
 using Trudograd.UtilitySuite.Modules.CharacterProgression;
 using Trudograd.UtilitySuite.Modules.Economy;
+using Trudograd.UtilitySuite.Modules.World;
+using Trudograd.UtilitySuite.Modules.Minigames;
 using UnityEngine;
 
 namespace Trudograd.UtilitySuite
@@ -45,6 +47,7 @@ namespace Trudograd.UtilitySuite
             modules.Add(new ConsoleShortcutModule());
             modules.Add(new HighlightEnhancementsModule());
             modules.Add(new DialogueCheckDisplayModule());
+            modules.Add(new CameraFollowModule());
 
             // Inventory
             modules.Add(new QuickItemTransferModule());
@@ -58,6 +61,12 @@ namespace Trudograd.UtilitySuite
 
             // Economy
             modules.Add(new TraderTuningModule());
+
+            // World
+            modules.Add(new InteractionAssistModule());
+
+            // Minigames
+            modules.Add(new BombaganTweaksModule());
         }
 
         private void Update()

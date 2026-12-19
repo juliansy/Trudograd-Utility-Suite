@@ -7,6 +7,7 @@ using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Trudograd.UtilitySuite.Modules.Common;
 
 namespace Trudograd.UtilitySuite.Modules.Interface
 {
@@ -21,6 +22,10 @@ namespace Trudograd.UtilitySuite.Modules.Interface
         internal static ConfigEntry<bool> ShowToggleNotification;
         internal static ConfigEntry<float> NotificationDurationSeconds;
         internal static ConfigEntry<bool> ShowLivingCharacterNames;
+        internal static ConfigEntry<int> ScannerWaveBrightness;
+        internal static ConfigEntry<bool> MuteScannerSound;
+        internal static ConfigEntry<bool> DoNotHighlightEmptyContainers;
+        internal static ConfigEntry<string> DoNotHighlightItems;
         internal static ConfigEntry<bool> VerboseLogging;
 
         private readonly UnityEngine.Events.UnityAction<Scene, LoadSceneMode> _sceneLoaded;
@@ -42,6 +47,15 @@ namespace Trudograd.UtilitySuite.Modules.Interface
                 new ConfigDescription("定时提示保持显示的秒数。", new AcceptableValueRange<float>(0.5f, 10f)));
             ShowLivingCharacterNames = config.Bind(Section, "ShowLivingCharacterNames", true,
                 "高亮模式下为探测范围内的活体角色显示游戏原生物体名称标签（只显示名字，不绘制人物轮廓）。");
+            ScannerWaveBrightness = config.Bind(Section, "ScannerWaveBrightness", 10,
+                new ConfigDescription("扫描仪光波亮度：0 关闭光波，10 原版，20 更亮。", new AcceptableValueRange<int>(0, 20)));
+            MuteScannerSound = config.Bind(Section, "MuteScannerSound", false,
+                "静音扫描仪循环嘀嘀声。");
+            DoNotHighlightEmptyContainers = config.Bind(Section, "DoNotHighlightEmptyContainers", true,
+                "扫描仪模式下不显示空容器/无物品尸体。");
+            DoNotHighlightItems = config.Bind(Section, "DoNotHighlightItems",
+                "加热器; 勺子; 叉子; 土豆; 废纸; 废金属; 旧靴子; 照片; 玻璃杯; 盒式磁带; 空瓶; 空罐子; 肥皂; 避孕套; 闹钟",
+                "分号分隔的本地化物品名称列表，这些物品不会被高亮。");
             VerboseLogging = config.Bind(Section, "VerboseLogging", false, "输出模块调试日志。");
         }
 
@@ -114,6 +128,19 @@ namespace Trudograd.UtilitySuite.Modules.Interface
                 null, nameof(SetFasLogModePrefix));
             TryHook(h, typeof(PlayerSelection), "GetHighlights", null,
                 nameof(GetHighlightsPostfix), null);
+            TryHook(h, typeof(PlayerSelection), "ShowOutline",
+                new[] { typeof(EntityComponent), typeof(PlayerSelection.SelectionType), typeof(float) },
+                null, nameof(ShowOutlinePrefix));
+            TryHook(h, typeof(PlayerSelection), "GetColorBySelection",
+                new[] { typeof(PlayerSelection.SelectionType) },
+                null, nameof(GetColorBySelectionPrefix));
+            TryHook(h, typeof(PlayerSelection), "GetLootCost",
+                new[] { typeof(EntityComponent) },
+                nameof(GetLootCostPostfix), null);
+            TryHook(h, typeof(CharacterComponent), "PlaySound", null,
+                null, nameof(PlaySoundPrefix));
+            TryHook(h, typeof(PlayerHUD), "ShowScan", null,
+                null, nameof(ShowScanPrefix));
             TryHook(h, typeof(HighlightedObjectView), "OnPointerClick",
                 new[] { typeof(UnityEngine.EventSystems.BaseEventData) },
                 null, nameof(OnPointerClickPrefix));
@@ -299,68 +326,126 @@ namespace Trudograd.UtilitySuite.Modules.Interface
         }
 
         // ---------- 2) ALT 改为切换 ----------
-        // ---------- 2.5) 普通高亮复用 NuclearEdition 的扫描仪过滤配置 ----------
         private static void RefreshFilters()
         {
             if (Time.unscaledTime < _nextFilterRefresh) return;
             _nextFilterRefresh = Time.unscaledTime + 0.5f;
+            _filterEmptyContainers = HighlightEnhancementsModule.DoNotHighlightEmptyContainers.Value;
+            var items = new HashSet<string>();
+            string raw = HighlightEnhancementsModule.DoNotHighlightItems.Value;
+            if (!string.IsNullOrEmpty(raw))
+            {
+                foreach (string part in raw.Split(';'))
+                {
+                    string name = part.Trim();
+                    if (name.Length > 0) items.Add(name);
+                }
+            }
+            _filterItems = items;
+        }
 
+        private static void FilterHighlightLootPostfix(PlayerSelection.Mode ____mode, EntityComponent entity, ref bool __result)
+        {
+            if (entity == null) return;
+            int mode = Convert.ToInt32(____mode);
+            if (!__result)
+            {
+                if (mode == 0 || mode == 1)
+                {
+                    if (entity is DoorComponent door && door.door != null && door.door.lockLevel != 0)
+                    {
+                        __result = true;
+                        return;
+                    }
+                    if (entity is ChestComponent chest0 && chest0.chest != null && chest0.chest.lockLevel != 0)
+                    {
+                        __result = true;
+                        return;
+                    }
+                }
+                return;
+            }
+            if (mode != 0 && mode != 1) return;
+            RefreshFilters();
+            if (ShouldFilter(entity))
+                __result = false;
+        }
+
+        public static void ShowOutlinePrefix(PlayerSelection __instance, EntityComponent entity,
+            ref PlayerSelection.SelectionType type, float intensity = 0f)
+        {
+            if (type != PlayerSelection.SelectionType.Select || entity == null) return;
             try
             {
-                string dir = Paths.ConfigPath;
-                if (string.IsNullOrEmpty(dir)) return;
-                string path = Path.Combine(dir, "Trudograd.NuclearEdition.cfg");
-                if (!File.Exists(path))
-                {
-                    _filterEmptyContainers = false;
-                    _filterItems.Clear();
-                    return;
-                }
-
-                bool empty = false;
-                var items = new HashSet<string>();
-                foreach (string raw in File.ReadAllLines(path))
-                {
-                    string line = raw.Trim();
-                    if (line.Length == 0 || line.StartsWith("//")) continue;
-                    int eq = line.IndexOf('=');
-                    if (eq <= 0) continue;
-
-                    string key = line.Substring(0, eq).Trim();
-                    string value = line.Substring(eq + 1).Trim();
-                    if (string.Equals(key, "Scanner.DoNotHighlightEmptyContainers", StringComparison.OrdinalIgnoreCase))
-                    {
-                        bool.TryParse(value, out empty);
-                    }
-                    else if (string.Equals(key, "Scanner.DoNotHighlightItems", StringComparison.OrdinalIgnoreCase))
-                    {
-                        items.Clear();
-                        foreach (string part in value.Split(';'))
-                        {
-                            string name = part.Trim();
-                            if (name.Length > 0) items.Add(name);
-                        }
-                    }
-                }
-
-                _filterEmptyContainers = empty;
-                _filterItems = items;
+                if (Game.World.Player.CharacterComponent.Character.Hallucinating.Level != ConditionLevel.Normal) return;
+                if (entity is ChestComponent chest && chest.chest != null && chest.chest.lockLevel != 0)
+                    type = (PlayerSelection.SelectionType)5;
+                else if (entity is DoorComponent door && door.door != null && door.door.lockLevel != 0)
+                    type = (PlayerSelection.SelectionType)5;
             }
             catch
             {
             }
         }
 
-        private static void FilterHighlightLootPostfix(PlayerSelection.Mode ____mode, EntityComponent entity, ref bool __result)
+        public static bool GetColorBySelectionPrefix(PlayerSelection __instance,
+            PlayerSelection.SelectionType type, ref Color __result)
         {
-            if (!__result || entity == null) return;
+            if (type != (PlayerSelection.SelectionType)5) return true;
+            __result = new Color(0.78f, 0.36f, 1.0f, 1.0f);
+            return false;
+        }
 
-            // 只处理普通 Alt 高亮模式（1）；扫描仪模式（0）交给游戏/ NuclearEdition 的过滤。
-            if (Convert.ToInt32(____mode) != 1) return;
+        public static void GetLootCostPostfix(EntityComponent entity, ref int __result)
+        {
+            if (entity == null || __result != 0) return;
+            if (entity is DoorComponent door)
+            {
+                if (door.door != null && door.door.lockLevel != 0) __result = 100;
+                return;
+            }
+            if (entity is ChestComponent chest)
+            {
+                if (chest.chest != null && chest.chest.lockLevel != 0) __result = 100;
+                return;
+            }
+            if (entity is CharacterComponent) return;
+            if (entity is InteractiveComponent || entity is ItemComponent) __result = 100;
+        }
 
-            RefreshFilters();
-            if (ShouldFilter(entity))
-                __result = false;
+        private static readonly FieldInfo ScannerField =
+            typeof(StatusHUD).GetField("_scanner", BindingFlags.Instance | BindingFlags.NonPublic);
+        private static StatusHUD _statusHud;
+
+        public static bool PlaySoundPrefix(CharacterComponent __instance, AudioClip sound, float volume,
+            CharacterComponent.AudioSourceType type, ref AudioSource __result)
+        {
+            if (!HighlightEnhancementsModule.MuteScannerSound.Value || sound == null ||
+                type != CharacterComponent.AudioSourceType.CharacterLoop) return true;
+            if (_statusHud == null) _statusHud = UnityEngine.Object.FindObjectOfType<StatusHUD>();
+            if (_statusHud == null) return true;
+            var scanner = ScannerField?.GetValue(_statusHud) as ScannerProto;
+            if (scanner == null || scanner.Clip == null || sound != scanner.Clip) return true;
+            var sources = typeof(CharacterComponent)
+                .GetField("_audioSource", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(__instance) as AudioSource[];
+            const int CharacterLoopIndex = 1;
+            if (sources != null && sources.Length > CharacterLoopIndex)
+                sources[CharacterLoopIndex]?.Stop();
+            __result = null;
+            return false;
+        }
+
+        public static bool ShowScanPrefix(PlayerHUD __instance, ref float waveAlpha)
+        {
+            int brightness = HighlightEnhancementsModule.ScannerWaveBrightness.Value;
+            if (brightness == 10) return true;
+            if (brightness <= 0)
+            {
+                __instance.HideScan();
+                return false;
+            }
+            waveAlpha *= brightness / 10.0f;
+            return true;
         }
 
         private static bool ShouldFilter(EntityComponent component)
